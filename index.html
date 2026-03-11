@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Morning</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --sage: #7a8c6e;
+    --sage-light: #b3bfa8;
+    --clay: #9e7b5c;
+    --ink: #2a2620;
+    --ink-light: #5a5248;
+    --border: rgba(42,38,32,0.1);
+    --gold: #c4a05a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    font-weight: 300;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 28px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .header-greeting {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem;
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: 0.02em;
+  }
+
+  .header-date {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage-light);
+    text-align: right;
+  }
+
+  /* LAYOUT */
+  .page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 36px 32px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto;
+    gap: 20px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 24px 26px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card:nth-child(1) { animation-delay: 0.05s; }
+  .card:nth-child(2) { animation-delay: 0.1s; }
+  .card:nth-child(3) { animation-delay: 0.15s; }
+  .card:nth-child(4) { animation-delay: 0.2s; }
+  .card:nth-child(5) { animation-delay: 0.25s; }
+  .card:nth-child(6) { animation-delay: 0.3s; }
+  .card:nth-child(7) { animation-delay: 0.35s; }
+  .card:nth-child(8) { animation-delay: 0.4s; }
+
+  .card-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* SPAN CARDS */
+  .span-2 { grid-column: span 2; }
+  .span-3 { grid-column: span 3; }
+
+  /* WEATHER */
+  .weather-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+
+  .weather-temp {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.8rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .weather-details {
+    font-size: 0.7rem;
+    line-height: 2;
+    color: var(--ink-light);
+  }
+
+  .weather-icon {
+    font-size: 2.5rem;
+    margin-top: 4px;
+  }
+
+  .weather-location {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--sage);
+    text-transform: uppercase;
+  }
+
+  /* HOROSCOPE */
+  .horoscope-sign {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--clay);
+    margin-bottom: 10px;
+  }
+
+  .horoscope-text {
+    font-size: 0.72rem;
+    line-height: 1.9;
+    color: var(--ink-light);
+  }
+
+  /* NEWS */
+  .news-lang {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .news-summary {
+    font-size: 0.68rem;
+    line-height: 1.85;
+    color: var(--ink-light);
+  }
+
+  .news-source {
+    margin-top: 10px;
+    font-size: 0.6rem;
+    color: var(--sage);
+    letter-spacing: 0.1em;
+  }
+
+  /* AGENDA */
+  .agenda-empty {
+    font-size: 0.7rem;
+    color: var(--ink-light);
+    font-style: italic;
+  }
+
+  .event-item {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .event-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .event-time {
+    font-size: 0.62rem;
+    color: var(--sage);
+    white-space: nowrap;
+    padding-top: 2px;
+    min-width: 70px;
+  }
+
+  .event-title {
+    font-size: 0.72rem;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  .event-attendees {
+    font-size: 0.6rem;
+    color: var(--ink-light);
+    margin-top: 3px;
+  }
+
+  /* POLISH WORD */
+  .polish-word {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 300;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .polish-phonetic {
+    font-size: 0.65rem;
+    color: var(--clay);
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+  }
+
+  .polish-translation {
+    font-size: 0.7rem;
+    color: var(--ink-light);
+    line-height: 1.8;
+  }
+
+  .polish-example {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 0.65rem;
+    color: var(--ink-light);
+    line-height: 1.85;
+  }
+
+  .polish-example em {
+    color: var(--sage);
+    font-style: normal;
+  }
+
+  /* CONNECTIONS PUZZLE */
+  .connections-intro {
+    font-size: 0.68rem;
+    color: var(--ink-light);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .connections-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .conn-word {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 8px 4px;
+    text-align: center;
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--ink);
+    user-select: none;
+  }
+
+  .conn-word:hover {
+    background: var(--sage-light);
+    border-color: var(--sage);
+  }
+
+  .conn-word.selected {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+
+  .conn-word.solved-0 { background: #c8d8a8; border-color: #9ab880; color: var(--ink); pointer-events: none; }
+  .conn-word.solved-1 { background: #f0d080; border-color: #d4aa40; color: var(--ink); pointer-events: none; }
+  .conn-word.solved-2 { background: #a8c8d8; border-color: #6aa0ba; color: var(--ink); pointer-events: none; }
+  .conn-word.solved-3 { background: #d4a8c8; border-color: #b880a8; color: var(--ink); pointer-events: none; }
+
+  .conn-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .conn-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+    color: var(--ink);
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .conn-btn:hover { background: var(--ink); color: var(--cream); }
+  .conn-btn.primary { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .conn-btn.primary:hover { background: var(--sage); border-color: var(--sage); }
+
+  .conn-message {
+    font-size: 0.65rem;
+    color: var(--clay);
+    margin-top: 8px;
+    min-height: 18px;
+    font-style: italic;
+  }
+
+  .conn-solved-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 7px;
+    border-radius: 2px;
+    margin-bottom: 6px;
+  }
+
+  /* LOADING */
+  .loading {
+    font-size: 0.65rem;
+    color: var(--sage);
+    font-style: italic;
+  }
+
+  .loading::after {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    animation: dots 1.2s steps(4, end) infinite;
+  }
+
+  @keyframes dots {
+    0%, 20% { content: ''; }
+    40% { content: '.'; }
+    60% { content: '..'; }
+    80%, 100% { content: '...'; }
+  }
+
+  /* DIVIDER */
+  .section-divider {
+    grid-column: span 3;
+    height: 1px;
+    background: var(--border);
+    margin: 4px 0;
+  }
+
+  /* Refresh button */
+  .refresh-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 28px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  .refresh-btn:hover { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-greeting" id="greeting">Good morning</div>
+  <div class="header-date" id="dateDisplay"></div>
+</header>
+
+<div class="page">
+
+  <!-- WEATHER -->
+  <div class="card" id="weatherCard">
+    <div class="card-label">Weather · Columbus, OH</div>
+    <div class="loading" id="weatherLoading">Loading</div>
+    <div id="weatherContent" style="display:none">
+      <div class="weather-main">
+        <div class="weather-icon" id="weatherIcon"></div>
+        <div>
+          <div class="weather-temp" id="weatherTemp"></div>
+          <div class="weather-location" id="weatherCondition"></div>
+        </div>
+      </div>
+      <div class="weather-details" id="weatherDetails"></div>
+    </div>
+  </div>
+
+  <!-- HOROSCOPE -->
+  <div class="card" id="horoscopeCard">
+    <div class="card-label">Horoscope · Virgo</div>
+    <div class="loading" id="horoscopeLoading">Loading</div>
+    <div id="horoscopeContent" style="display:none">
+      <div class="horoscope-sign">♍ Virgo — <span id="horoscopeDate"></span></div>
+      <div class="horoscope-text" id="horoscopeText"></div>
+    </div>
+  </div>
+
+  <!-- POLISH WORD -->
+  <div class="card" id="polishCard">
+    <div class="card-label">Polish · Word of the Day</div>
+    <div class="loading" id="polishLoading">Loading</div>
+    <div id="polishContent" style="display:none">
+      <div class="polish-word" id="polishWord"></div>
+      <div class="polish-phonetic" id="polishPhonetic"></div>
+      <div class="polish-translation" id="polishTranslation"></div>
+      <div class="polish-example" id="polishExample"></div>
+    </div>
+  </div>
+
+  <!-- AGENDA -->
+  <div class="card span-3" id="agendaCard">
+    <div class="card-label">Today's Agenda</div>
+    <div id="agendaContent"></div>
+  </div>
+
+  <!-- KOREAN NEWS -->
+  <div class="card span-2" id="koreanCard">
+    <div class="card-label">News · 한국어</div>
+    <div class="loading" id="koreanLoading">Loading</div>
+    <div id="koreanContent" style="display:none">
+      <div class="news-lang" id="koreanHeadline"></div>
+      <div class="news-summary" id="koreanSummary"></div>
+      <div class="news-source" id="koreanSource"></div>
+    </div>
+  </div>
+
+  <!-- FRENCH NEWS -->
+  <div class="card" id="frenchCard">
+    <div class="card-label">News · Français</div>
+    <div class="loading" id="frenchLoading">Loading</div>
+    <div id="frenchContent" style="display:none">
+      <div class="news-lang" id="frenchHeadline"></div>
+      <div class="news-summary" id="frenchSummary"></div>
+      <div class="news-source" id="frenchSource"></div>
+    </div>
+  </div>
+
+  <!-- CONNECTIONS -->
+  <div class="card span-3" id="connectionsCard">
+    <div class="card-label">Daily Word Puzzle · Connections</div>
+    <div class="loading" id="connectionsLoading">Loading</div>
+    <div id="connectionsContent" style="display:none"></div>
+  </div>
+
+</div>
+
+<button class="refresh-btn" onclick="location.reload()">↻ Refresh</button>
+
+<script>
+// ─── DATE & GREETING ─────────────────────────────────────────────
+const now = new Date();
+const hour = now.getHours();
+const greetingEl = document.getElementById('greeting');
+if (hour < 12) greetingEl.textContent = 'Good morning';
+else if (hour < 17) greetingEl.textContent = 'Good afternoon';
+else greetingEl.textContent = 'Good evening';
+
+const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+document.getElementById('dateDisplay').innerHTML =
+  `${days[now.getDay()]}<br>${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+
+// ─── CLAUDE API ───────────────────────────────────────────────────
+async function askClaude(prompt, systemPrompt = '') {
+  const messages = [{ role: 'user', content: prompt }];
+  const body = {
+    model: 'claude-sonnet-4-20250514',
+    max_tokens: 1000,
+    messages
+  };
+  if (systemPrompt) body.system = systemPrompt;
+
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  const data = await res.json();
+  return data.content?.[0]?.text || '';
+}
+
+async function askClaudeJSON(prompt, systemPrompt = '') {
+  const text = await askClaude(prompt, systemPrompt);
+  try {
+    return JSON.parse(text.replace(/```json\n?|\n?```/g, '').trim());
+  } catch {
+    return null;
+  }
+}
+
+// ─── WEATHER ─────────────────────────────────────────────────────
+async function loadWeather() {
+  const data = await askClaudeJSON(
+    `Today is ${now.toDateString()}. Give me a realistic current weather snapshot for Columbus, Ohio. Return ONLY valid JSON with keys: temp_f (number), condition (string, short like "Partly Cloudy"), feels_like_f (number), humidity (number 0-100), wind_mph (number), icon (single weather emoji).`,
+    'You are a weather data provider. Return only valid JSON, no extra text.'
+  );
+  document.getElementById('weatherLoading').style.display = 'none';
+  document.getElementById('weatherContent').style.display = 'block';
+  if (data) {
+    document.getElementById('weatherIcon').textContent = data.icon || '🌤';
+    document.getElementById('weatherTemp').textContent = `${data.temp_f}°`;
+    document.getElementById('weatherCondition').textContent = data.condition;
+    document.getElementById('weatherDetails').innerHTML =
+      `Feels like ${data.feels_like_f}°<br>Humidity ${data.humidity}%<br>Wind ${data.wind_mph} mph`;
+  } else {
+    document.getElementById('weatherTemp').textContent = '—';
+  }
+}
+
+// ─── HOROSCOPE ────────────────────────────────────────────────────
+async function loadHoroscope() {
+  const text = await askClaude(
+    `Write today's horoscope for Virgo. Date: ${now.toDateString()}. Make it thoughtful, specific, and 2–3 sentences. Focus on themes of work, wellbeing, and discernment. Sound like an elegant astrology column, not generic. Return only the horoscope text.`,
+    'You write beautiful, intelligent daily horoscopes.'
+  );
+  document.getElementById('horoscopeLoading').style.display = 'none';
+  document.getElementById('horoscopeContent').style.display = 'block';
+  document.getElementById('horoscopeDate').textContent = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+  document.getElementById('horoscopeText').textContent = text;
+}
+
+// ─── POLISH WORD ──────────────────────────────────────────────────
+async function loadPolish() {
+  const data = await askClaudeJSON(
+    `Give me an A1-level Polish word of the day for ${now.toDateString()}. Return ONLY valid JSON with keys: word (string), phonetic (string, pronunciation guide), part_of_speech (string), translation (string, English), gender_note (string or null, e.g. "masculine noun"), example_pl (string, simple sentence in Polish), example_en (string, its English translation), memory_tip (string, short fun tip).`,
+    'You are a Polish language teacher. Return only valid JSON.'
+  );
+  document.getElementById('polishLoading').style.display = 'none';
+  document.getElementById('polishContent').style.display = 'block';
+  if (data) {
+    document.getElementById('polishWord').textContent = data.word;
+    document.getElementById('polishPhonetic').textContent = `[ ${data.phonetic} ] · ${data.part_of_speech}${data.gender_note ? ' · ' + data.gender_note : ''}`;
+    document.getElementById('polishTranslation').innerHTML = `<strong>${data.translation}</strong>`;
+    document.getElementById('polishExample').innerHTML =
+      `<em>${data.example_pl}</em><br>${data.example_en}<br><br>💡 ${data.memory_tip}`;
+  }
+}
+
+// ─── AGENDA (pre-loaded) ──────────────────────────────────────────
+function renderAgenda() {
+  const events = [
+    {
+      start: '2026-03-11T15:15:00-0400',
+      end: '2026-03-11T16:00:00-0400',
+      title: 'JPC Team Meeting',
+      attendees: ['Ruya Moorehead', 'Kristina Bloch', 'Craig Wilcox', 'Nathan Triepke', 'Bram Velthuis', 'Lily Yan', 'Jason Heald'],
+      zoom: 'https://lightcast-io.zoom.us/j/97632395454'
+    }
+  ];
+
+  const container = document.getElementById('agendaContent');
+  if (events.length === 0) {
+    container.innerHTML = '<div class="agenda-empty">No events today — a clear mind, a clear day.</div>';
+    return;
+  }
+
+  events.forEach(ev => {
+    const start = new Date(ev.start);
+    const end = new Date(ev.end);
+    const fmt = d => d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    const names = ev.attendees.slice(0, 4).join(', ') + (ev.attendees.length > 4 ? ` +${ev.attendees.length - 4} more` : '');
+    container.innerHTML += `
+      <div class="event-item">
+        <div class="event-time">${fmt(start)} – ${fmt(end)}</div>
+        <div>
+          <div class="event-title">${ev.title}${ev.zoom ? ` · <a href="${ev.zoom}" style="color:var(--sage);text-decoration:none;">Zoom ↗</a>` : ''}</div>
+          <div class="event-attendees">with ${names}</div>
+        </div>
+      </div>`;
+  });
+}
+
+// ─── KOREAN NEWS ──────────────────────────────────────────────────
+async function loadKoreanNews() {
+  const data = await askClaudeJSON(
+    `Generate a realistic, informative news article summary for today (${now.toDateString()}). The article should be about a significant global or Korean current event. Return ONLY valid JSON with keys: headline_ko (string, headline in Korean), summary_ko (string, 2-3 sentence summary in Korean), summary_en (string, same summary in English), source (string, realistic Korean news outlet name like "한겨레" or "조선일보").`,
+    'You are a Korean news editor. Return only valid JSON.'
+  );
+  document.getElementById('koreanLoading').style.display = 'none';
+  document.getElementById('koreanContent').style.display = 'block';
+  if (data) {
+    document.getElementById('koreanHeadline').textContent = data.headline_ko;
+    document.getElementById('koreanSummary').innerHTML = `${data.summary_ko}<br><br><span style="color:var(--ink-light);opacity:0.7">${data.summary_en}</span>`;
+    document.getElementById('koreanSource').textContent = `출처 · ${data.source}`;
+  }
+}
+
+// ─── FRENCH NEWS ─────────────────────────────────────────────────
+async function loadFrenchNews() {
+  const data = await askClaudeJSON(
+    `Generate a realistic, informative news article summary for today (${now.toDateString()}). The article should be about a significant European or French current event. Return ONLY valid JSON with keys: headline_fr (string, headline in French), summary_fr (string, 2-3 sentence summary in French), summary_en (string, same summary in English), source (string, realistic French news outlet like "Le Monde" or "Le Figaro").`,
+    'You are a French news editor. Return only valid JSON.'
+  );
+  document.getElementById('frenchLoading').style.display = 'none';
+  document.getElementById('frenchContent').style.display = 'block';
+  if (data) {
+    document.getElementById('frenchHeadline').textContent = data.headline_fr;
+    document.getElementById('frenchSummary').innerHTML = `${data.summary_fr}<br><br><span style="color:var(--ink-light);opacity:0.7">${data.summary_en}</span>`;
+    document.getElementById('frenchSource').textContent = `Source · ${data.source}`;
+  }
+}
+
+// ─── CONNECTIONS PUZZLE ───────────────────────────────────────────
+let puzzleData = null;
+let selected = new Set();
+let solvedGroups = [];
+
+async function loadConnections() {
+  const data = await askClaudeJSON(
+    `Create a NYT Connections-style word puzzle for ${now.toDateString()}. Create 4 groups of 4 words each (16 words total). Each group shares a hidden connection. Make it witty and clever. Difficulty: mix of easy and tricky. Return ONLY valid JSON: { "groups": [ { "label": "GROUP LABEL IN CAPS", "words": ["W1","W2","W3","W4"], "difficulty": 0 }, ... ] } where difficulty is 0 (easiest/green), 1 (yellow), 2 (medium/blue), 3 (hardest/purple). Words should be single words or short phrases, all caps.`,
+    'You design clever word puzzles. Return only valid JSON.'
+  );
+  document.getElementById('connectionsLoading').style.display = 'none';
+  document.getElementById('connectionsContent').style.display = 'block';
+
+  if (!data || !data.groups) {
+    document.getElementById('connectionsContent').innerHTML = '<div class="loading" style="animation:none;color:var(--clay)">Puzzle unavailable today.</div>';
+    return;
+  }
+
+  puzzleData = data;
+  renderPuzzle();
+}
+
+function renderPuzzle() {
+  const container = document.getElementById('connectionsContent');
+  const allWords = puzzleData.groups.flatMap(g => g.words.map(w => ({ word: w, groupIdx: puzzleData.groups.indexOf(g) })));
+  // shuffle
+  for (let i = allWords.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [allWords[i], allWords[j]] = [allWords[j], allWords[i]];
+  }
+
+  let html = `<div class="connections-intro">Find four groups of four related words. Select four words and press Submit.</div>`;
+
+  // Solved group labels
+  html += `<div id="solvedArea"></div>`;
+
+  html += `<div class="connections-grid" id="connGrid">`;
+  allWords.forEach(({ word, groupIdx }) => {
+    html += `<div class="conn-word" data-word="${word}" data-group="${groupIdx}" onclick="toggleWord(this)">${word}</div>`;
+  });
+  html += `</div>`;
+
+  html += `
+    <div class="conn-actions">
+      <button class="conn-btn" onclick="deselectAll()">Deselect All</button>
+      <button class="conn-btn primary" onclick="submitGuess()">Submit</button>
+    </div>
+    <div class="conn-message" id="connMessage"></div>
+  `;
+
+  container.innerHTML = html;
+}
+
+function toggleWord(el) {
+  if (el.classList.contains('selected')) {
+    el.classList.remove('selected');
+    selected.delete(el.dataset.word);
+  } else if (selected.size < 4) {
+    el.classList.add('selected');
+    selected.add(el.dataset.word);
+  }
+}
+
+function deselectAll() {
+  document.querySelectorAll('.conn-word.selected').forEach(el => {
+    el.classList.remove('selected');
+  });
+  selected.clear();
+}
+
+function submitGuess() {
+  if (selected.size !== 4) {
+    document.getElementById('connMessage').textContent = 'Select exactly 4 words.';
+    return;
+  }
+
+  const selectedEls = [...document.querySelectorAll('.conn-word.selected')];
+  const groups = selectedEls.map(el => parseInt(el.dataset.group));
+  const allSame = groups.every(g => g === groups[0]);
+
+  if (allSame) {
+    const groupIdx = groups[0];
+    const group = puzzleData.groups[groupIdx];
+    solvedGroups.push(groupIdx);
+
+    selectedEls.forEach(el => {
+      el.classList.remove('selected');
+      el.classList.add(`solved-${group.difficulty}`);
+      el.style.pointerEvents = 'none';
+    });
+
+    // Add label
+    const colors = ['#c8d8a8','#f0d080','#a8c8d8','#d4a8c8'];
+    const solvedArea = document.getElementById('solvedArea');
+    const label = document.createElement('div');
+    label.className = 'conn-solved-label';
+    label.style.background = colors[group.difficulty];
+    label.textContent = group.label;
+    solvedArea.appendChild(label);
+
+    selected.clear();
+
+    if (solvedGroups.length === 4) {
+      document.getElementById('connMessage').textContent = '✦ Puzzle complete! Well done.';
+    } else {
+      document.getElementById('connMessage').textContent = `✓ Correct! ${4 - solvedGroups.length} group${4 - solvedGroups.length !== 1 ? 's' : ''} remaining.`;
+    }
+  } else {
+    document.getElementById('connMessage').textContent = 'Not quite — try a different combination.';
+    selectedEls.forEach(el => {
+      el.style.animation = 'shake 0.3s ease';
+      setTimeout(() => el.style.animation = '', 300);
+    });
+    deselectAll();
+  }
+}
+</script>
+
+<style>
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+</style>
+
+<script>
+// ─── INIT ─────────────────────────────────────────────────────────
+renderAgenda();
+// Load AI content in parallel
+Promise.all([
+  loadWeather(),
+  loadHoroscope(),
+  loadPolish(),
+  loadKoreanNews(),
+  loadFrenchNews(),
+  loadConnections()
+]);
+</script>
+
+</body>
+</html>
